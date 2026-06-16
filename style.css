@@ -1,0 +1,383 @@
+/* --- GLOBAL STYLING --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fcfcfc;
+}
+
+/* Custom Sticky Header */
+.navbar-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+h2.section-title {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+/* --- SECTION 1: LANDING PAGE (Custom Flexbox) --- */
+.hero-section {
+    background-color: #1a1a1a;
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('images/K-pop\ group\ Cortis!\ _3.jpeg');
+    background-size: cover;
+    background-position: top;
+    height: 450px; /* Opsional: Saya naikkan ke 450px agar wajah member lebih terlihat jelas */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-section h1 {
+    color: #fff;
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.main-layout-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 15px;
+    display: flex;
+    gap: 25px; /* Jarak antara Konten Utama & Sidebar */
+}
+
+.content-area {
+    flex: 1; /* Otomatis melebar memenuhi sisa tempat */
+    background: #fff;
+    padding: 30px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    transition: all 0.3s ease; /* Transisi halus saat melebar */
+}
+
+.sidebar-area {
+    width: 280px;
+    background: #f8f9fa;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    height: fit-content;
+    transition: all 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sidebar-gallery {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-img-box {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Bayangan sedikit lebih lembut */
+}
+
+.sidebar-img-box img {
+    width: 100%;
+    height: auto; /* Mengikuti tinggi asli foto agar tidak gepeng */
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-img-box:hover img {
+    transform: scale(1.02); /* Tetap ada efek zoom tipis saat di-hover */
+}
+
+.img-caption {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin: 8px 0 2px 2px;
+    font-weight: 500;
+    text-align: center; /* Membuat caption berada di tengah */
+}
+
+/* Class khusus trigger JavaScript untuk menyembunyikan sidebar */
+.sidebar-area.hide {
+    display: none;
+}
+
+/* Responsif Layar HP (Flexbox berubah arah vertikal) */
+@media (max-width: 768px) {
+    .main-layout-container {
+        flex-direction: column;
+    }
+    .sidebar-area {
+        width: 100%;
+    }
+}
+
+/* --- SECTION 2: MEMBER PROFILE (Custom CSS Grid 5 Kolom) --- */
+.member-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 15px;
+}
+
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* Pas membagi jadi 5 kolom sejajar */
+    gap: 20px;
+}
+
+.member-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    transition: transform 0.2s;
+    height: h-content;
+}
+
+.member-card:hover {
+    transform: translateY(-5px); /* Efek melayang sedikit saat di-hover */
+}
+
+.avatar-box {
+    width: 100%;       /* Mengikuti lebar kartu member */
+    height: 250px;     /* Tingginya kita naikkan agar foto wajah lebih proporsional */
+    background: #e9ecef;
+    border-radius: 8px; /* <--- KUNCI UTAMA: Angka kecil membuat sudutnya melengkung tipis */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px auto;
+    overflow: hidden; 
+    border: 1px solid #eee;
+}
+
+.avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Menjaga proporsi wajah member agar tidak gepeng/ketarik */
+    object-position: center; /* Fokus pemotongan di tengah foto */
+}
+
+.member-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.member-card .role {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin: 0;
+}
+
+/* Responsif Grid Profile Member */
+@media (max-width: 992px) {
+    .member-grid { grid-template-columns: repeat(3, 1fr); } /* Tablet jadi 3 kolom */
+}
+@media (max-width: 576px) {
+    .member-grid { grid-template-columns: 1fr; } /* HP bertumpuk 1 kolom */
+}
+
+/* --- SECTION 3: WORKS & DISCOGRAPHY (Custom Grid Masonry) --- */
+* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+/* 1. MENGUBAH WARNA LATAR UTAMA (Menjadi Abu-abu Muda Ringan) */
+body { 
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%); 
+  color: #2d3748; /* Warna teks diubah menjadi gelap agar kontras */
+  margin: 0; 
+}
+
+/* Membagi layar menjadi 2 bagian */
+.main-layout {
+  display: flex;
+  height: 100vh;
+  padding: 40px;
+  gap: 40px;
+}
+
+/* Sisi Kiri: Slider Album */
+.left-side {
+  flex: 1;
+  max-width: 500px; 
+}
+.left-side h2 {
+  color: #1a202c; /* Warna judul lebih tegas */
+}
+
+.slider-wrapper { position: relative; width: 100%; }
+
+.album-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  padding: 10px 0;
+  scroll-behavior: smooth;
+}
+.album-container::-webkit-scrollbar { display: none; }
+
+.album-card {
+  flex: 0 0 calc(50% - 10px); 
+  scroll-snap-align: start;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.album-card h3 {
+  color: #4a5568;
+}
+.album-card img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Efek bayangan halus bawah gambar */
+}
+
+/* Tanda album terpilih menggunakan warna biru cerah */
+.album-card.active img { 
+  border: 4px solid #3182ce; 
+  transform: scale(1.02);
+} 
+
+/* 2. MENGUBAH TOMBOL PANAH (Menjadi Semi Transparan Gelap) */
+.nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.1); color: #2d3748; border: none;
+  font-size: 18px; padding: 10px; cursor: pointer; border-radius: 50%; z-index: 10;
+  transition: background 0.2s;
+}
+.nav-btn:hover { background: rgba(0, 0, 0, 0.2); }
+.prev-btn { left: -20px; }
+.next-btn { right: -20px; }
+
+/* 3. MENGUBAH SISI KANAN (Menjadi Putih Bersih dengan Bayangan Modern) */
+.right-side {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Efek timbul modern */
+}
+#detail-title { color: #1a202c; margin-bottom: 5px; }
+#detail-desc { color: #718096; }
+
+.track-list { list-style: none; padding: 0; margin-top: 20px; }
+.track-list li { margin-bottom: 12px; }
+
+/* 4. MENGUBAH TOMBOL LINK YOUTUBE (Menjadi Abu-abu Terang) */
+.youtube-link {
+  display: flex; justify-content: space-between; align-items: center;
+  background-color: #f7fafc; padding: 15px 20px; border-radius: 8px; 
+  color: #2d3748; text-decoration: none; font-weight: 500;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s;
+}
+/* Efek saat diarahkan: Tombol berubah warna merah khas YouTube */
+.youtube-link:hover { 
+  background-color: #ff0000; 
+  color: #ffffff;
+  border-color: #ff0000;
+} 
+.youtube-link small { color: #a0aec0; }
+.youtube-link:hover small { color: #ffffff; }
+
+/* Custom Layout Grid Menyerupai Susunan Bata (Masonry Semu) */
+/* Kontainer Utama - Membagi Menjadi 4 Kolom Pas */
+.kontainer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 Kolom sama rata sesuai sketsa */
+    gap: 15px; 
+    max-width: 1200px; /* Diperlebar sedikit agar 4 kolom tidak terlalu sempit */
+    margin: 40px auto;
+    padding: 15px;
+}
+
+/* Kolom 1 (Paling Kiri): Fan Art memanjang dari Baris 1 sampai Baris 2 */
+.fan-art {
+    grid-column: 1;
+    grid-row: span 2; 
+}
+
+/* Kolom 2 & 3 (Tengah Atas): Foto 1 dan Foto 2 sejajar di Baris 1 */
+.foto-1 {
+    grid-column: 2;
+    grid-row: 1;
+}
+.foto-2 {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+/* Kolom 2 & 3 (Tengah Bawah): Video melebar memakan 2 kolom di Baris 2 */
+.area-video {
+    grid-column: 2 / span 2; /* Mulai dari kolom 2, melebar sebanyak 2 kolom */
+    grid-row: 2;
+}
+
+/* Kolom 4 (Paling Kanan): Poster memanjang dari Baris 1 sampai Baris 2 */
+.poster-kanan {
+    grid-column: 4;
+    grid-row: span 2;
+}
+
+/* Pengaturan Tinggi Gambar agar Sesuai Bentuk di Sketsa */
+.fan-art img, .poster-kanan img {
+    width: 100%;
+    height: 100%;       /* Mengikuti tinggi total 2 baris grid agar memanjang kebawah */
+    min-height: 700px;  /* Batas tinggi minimal agar layout tegak */
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.foto-1 img, .foto-2 img {
+    width: 100%;
+    height: 180px;      /* Foto atas dibuat lebih tipis/horizontal sesuai sketsa */
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.area-video {
+    display: flex;
+    justify-content: center; /* Membuat video TikTok pas berada di tengah-tengah grid */
+    align-items: center;
+    background: #000; /* Memberi latar hitam di kanan kiri video jika ada ruang kosong */
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.area-video iframe {
+    height: 450px !important; /* Menaikkan tinggi agar video TikTok yang vertikal kelihatan penuh */
+}
+
+/* Responsif saat dibuka di Handphone (Menjadi 1 kolom berurutan) */
+@media (max-width: 992px) {
+    .kontainer-grid {
+        grid-template-columns: 1fr;
+    }
+    .fan-art, .foto-1, .foto-2, .area-video, .poster-kanan {
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+    .kotak img, .area-video video {
+        height: auto !important; 
+    }
+}
